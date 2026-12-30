@@ -1,0 +1,122 @@
+.footer {
+  background: var(--black-tile);
+  color: #fff;
+  padding: 0;
+  border-top: none;
+  text-align: center;
+  font-size: 1rem;
+}
+.inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 48px 24px 28px;
+}
+.heading {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.sub {
+  max-width: 760px;
+  margin: 12px auto 32px;
+  color: #d9d4cb;
+  font-size: 1.05rem;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.card {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font: inherit;
+  color: #fff;
+  border: none;
+}
+.card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 8px;
+}
+.card a {
+  color: var(--orange);
+  text-decoration: none;
+  font-weight: 500;
+  overflow-wrap: break-word;
+}
+.card a[href^='mailto:'] { font-size: 0.9rem; }
+.card a:hover { text-decoration: underline; }
+.icon {
+  font-size: 2.4rem;
+  color: var(--orange);
+}
+.wa { color: #25d366; }
+.cardLight {
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+.cardLight:hover { background: var(--peach); }
+.cardCta {
+  color: var(--orange-dark);
+  font-weight: 600;
+}
+.note {
+  max-width: 900px;
+  margin: 24px auto 0;
+  font-size: 0.85rem;
+  color: #bdb7ac;
+  line-height: 1.6;
+}
+.bar {
+  background: var(--orange);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px max(24px, calc((100% - 1180px) / 2 + 24px));
+  font-weight: 500;
+}
+.bar a {
+  color: #fff;
+  text-decoration: none;
+}
+.bar a:hover { text-decoration: underline; }
+
+@media (max-width: 960px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .cards { grid-template-columns: 1fr; }
+  .bar { justify-content: center; text-align: center; }
+}
+
+/* Orange footer, as on the main site */
+.footer { background: #f55d1d; color: #fff; }
+.footer .card { background: transparent; border: 1px solid rgba(255,255,255,0.5); border-radius: 0.3rem; color: #fff; }
+.footer .card a, .footer .card span, .footer .icon, .footer .wa { color: #fff; }
+.footer .card a { text-decoration: underline; text-underline-offset: 4px; }
+.footer .bar { background: #f55d1d; border-top: 1px solid #fff; }
+.footer .bar a { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Phones: the four contact options sit in one row as icon tiles. Each tile's
+   link is stretched over it; the address text is hidden visually only. */
+@media (max-width: 560px) {
+  .inner { padding-left: 12px; padding-right: 12px; }
+  .footer .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .footer .card { position: relative; justify-content: flex-start; padding: 14px 4px; gap: 0; }
+  .footer .card h3 { margin-top: 8px; font-size: 0.72rem; line-height: 1.25; }
+  .footer .icon { font-size: 1.5rem; }
+  .footer .card a { font-size: 0; }
+  .footer .card a::after { content: ''; position: absolute; inset: 0; }
+  .footer .card a[href^='http']:not([href*='wa.me']), .footer .cardCta { display: none; }
+}

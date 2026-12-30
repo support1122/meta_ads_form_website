@@ -1,0 +1,27 @@
+.intro{margin:-22px auto 40px; text-align:center; font-size:1.05rem; color:var(--muted);}
+.steps{max-width:900px; margin:0 auto;}
+.step{position:relative; display:flex; gap:24px; padding-bottom:18px;}
+.step:last-child{padding-bottom:0;}
+/* line joining one marker to the next */
+.step:not(:last-child)::before{content:''; position:absolute; left:27px; top:56px; bottom:0; width:2px; background:linear-gradient(var(--orange), #ffd2bd);}
+.marker{flex-shrink:0; display:flex; align-items:center; justify-content:center; width:56px; height:56px; border-radius:18px; background:var(--orange); color:#fff; box-shadow:0 12px 24px -12px rgba(225,71,15,0.8);}
+.card{flex:1; min-width:0; padding:22px 26px 24px; background:#fff; border:1px solid var(--line); border-radius:20px; box-shadow:0 20px 40px -32px rgba(21,19,15,0.4); transition:border-color .2s, transform .2s;}
+.card:hover{transform:translateX(4px); border-color:#ffc3a6;}
+.card .number{margin:0 0 4px; font-size:0.78rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--orange);}
+.card h3{margin:0 0 14px;}
+.card dl{display:grid; grid-template-columns:1.25fr 1fr; gap:12px; margin:0;}
+.card dl div{padding:12px 14px; border-radius:12px; background:#fff3ec;}
+.card dl .you{background:#f5f3f0;}
+.card dt{margin-bottom:4px; font-size:0.72rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:var(--orange-dark);}
+.card dl .you dt{color:#57504a;}
+.card dd{margin:0; font-size:0.95rem; font-weight:500; line-height:1.5; color:#2e2a26;}
+
+@media (max-width:640px){
+  .step{gap:12px;}
+  .step:not(:last-child)::before{left:19px; top:40px;}
+  .marker{width:40px; height:40px; border-radius:13px;}
+  .marker svg{width:19px; height:19px;}
+  .card{padding:18px 16px;}
+  .card dl{grid-template-columns:1fr; gap:8px;}
+}
+@media (prefers-reduced-motion: reduce){ .card{transition:none;} .card:hover{transform:none;} }
